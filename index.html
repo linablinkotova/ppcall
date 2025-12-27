@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPCall - P2P Calling</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📞 PPCall</h1>
+            <p class="subtitle">Peer-to-Peer Calling</p>
+        </header>
+
+        <div class="main-content">
+            <div class="connection-panel">
+                <div class="input-group">
+                    <label for="signaling-url">Signaling Server URL:</label>
+                    <input type="text" id="signaling-url" value="http://localhost:3000" placeholder="http://localhost:3000">
+                </div>
+
+                <div class="input-group">
+                    <label for="room-id">ID комнаты:</label>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="text" id="room-id" placeholder="Введите ID комнаты" style="flex: 1;">
+                        <button id="copy-room-id" class="btn" style="padding: 8px 12px; display: none;" title="Копировать ID">📋</button>
+                    </div>
+                </div>
+
+                <div class="mode-selection">
+                    <button id="create-room-btn" class="btn btn-primary">Создать комнату</button>
+                    <button id="join-room-btn" class="btn btn-secondary">Подключиться к комнате</button>
+                </div>
+
+                <div class="button-group">
+                    <button id="disconnect-btn" class="btn btn-secondary" disabled>Отключиться</button>
+                </div>
+
+                <div id="status" class="status">Не подключено</div>
+            </div>
+
+            <div class="video-panel">
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <video id="local-video" autoplay muted playsinline></video>
+                        <div class="video-label">You</div>
+                    </div>
+                    <div class="video-wrapper">
+                        <video id="remote-video" autoplay playsinline></video>
+                        <div class="video-label">Remote</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="toggle-video" class="control-btn" title="Toggle Video">
+                        <span class="icon">📹</span>
+                    </button>
+                    <button id="toggle-audio" class="control-btn" title="Toggle Audio">
+                        <span class="icon">🎤</span>
+                    </button>
+                    <button id="call-btn" class="control-btn btn-call" disabled>
+                        <span class="icon">📞</span>
+                    </button>
+                    <button id="hangup-btn" class="control-btn btn-hangup" disabled>
+                        <span class="icon">📴</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-item">
+                <strong>Статус:</strong> <span id="connection-status">Отключено</span>
+            </div>
+            <div class="info-item">
+                <strong>Комната:</strong> <span id="current-room">-</span>
+            </div>
+            <div class="info-item">
+                <strong>Роль:</strong> <span id="user-role">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
